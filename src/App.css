@@ -1,0 +1,1743 @@
+/* =========================================
+   GLOBAL
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+
+    font-family: Arial, sans-serif;
+
+    background: #f5f7fa;
+
+    color: #333;
+}
+
+#root {
+    min-height: 100vh;
+}
+
+
+/* =========================================
+   MAIN APP
+========================================= */
+
+h1 {
+    text-align: center;
+
+    margin: 0;
+
+    padding: 30px 20px;
+
+    background: #2c3e50;
+
+    color: white;
+
+    font-size: 32px;
+}
+
+h2 {
+    color: #2c3e50;
+}
+
+h3 {
+    color: #34495e;
+}
+
+hr {
+    width: 90%;
+
+    max-width: 1100px;
+
+    margin: 40px auto;
+
+    border: 0;
+
+    border-top: 1px solid #ddd;
+}
+
+
+/* =========================================
+   GENERAL BUTTON
+========================================= */
+
+button {
+    padding: 11px 18px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+button:disabled {
+    opacity: 0.6;
+
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   ERROR MESSAGE
+========================================= */
+
+.error-message {
+    margin: 15px 0;
+
+    padding: 12px;
+
+    background: #fdecea;
+
+    color: #c0392b;
+
+    border-radius: 7px;
+
+    font-weight: bold;
+}
+
+
+/* =========================================
+   MENU MANAGER
+========================================= */
+
+.menu-manager {
+    width: 90%;
+
+    max-width: 900px;
+
+    margin: 40px auto;
+
+    padding: 30px;
+
+    background: white;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.menu-manager h2 {
+    margin-bottom: 30px;
+}
+
+
+/* =========================================
+   FORM GROUP
+========================================= */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-weight: bold;
+
+    color: #444;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 8px;
+
+    font-size: 16px;
+
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #3498db;
+}
+
+
+/* =========================================
+   INGREDIENTS
+========================================= */
+
+.menu-manager h3 {
+    margin-top: 25px;
+
+    margin-bottom: 15px;
+}
+
+.ingredient-row {
+    display: grid;
+
+    grid-template-columns: 2fr 1fr 1fr;
+
+    gap: 10px;
+
+    margin-bottom: 12px;
+}
+
+.ingredient-row input,
+.ingredient-row select {
+    padding: 11px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 7px;
+
+    font-size: 15px;
+
+    outline: none;
+}
+
+.ingredient-row input:focus,
+.ingredient-row select:focus {
+    border-color: #3498db;
+}
+
+
+/* =========================================
+   ADD INGREDIENT
+========================================= */
+
+.menu-manager > button:first-of-type {
+    background: #3498db;
+
+    color: white;
+
+    margin-top: 10px;
+}
+
+
+/* =========================================
+   SAVE MENU
+========================================= */
+
+.save-button {
+    display: block;
+
+    width: 100%;
+
+    margin-top: 20px;
+
+    padding: 14px;
+
+    background: #27ae60;
+
+    color: white;
+
+    font-size: 17px;
+
+    font-weight: bold;
+}
+
+.save-button:hover {
+    background: #219150;
+}
+
+
+/* =========================================
+   MENU LIST
+========================================= */
+
+.menu-list {
+    width: 90%;
+
+    max-width: 1100px;
+
+    margin: 40px auto;
+}
+
+.menu-list h2 {
+    margin-bottom: 25px;
+}
+
+
+/* =========================================
+   MENU GRID
+========================================= */
+
+.menu-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+
+/* =========================================
+   MENU CARD
+========================================= */
+
+.menu-card {
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.08);
+
+    transition: 0.2s;
+}
+
+.menu-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.menu-card h3 {
+    margin-top: 0;
+
+    color: #e67e22;
+}
+
+.menu-card p {
+    color: #666;
+}
+
+.menu-card h4 {
+    margin-top: 20px;
+}
+
+.menu-card ul {
+    padding-left: 20px;
+}
+
+.menu-card li {
+    margin-bottom: 8px;
+}
+
+
+/* =========================================
+   EDIT MENU BUTTON
+========================================= */
+
+.edit-button {
+    margin-top: 20px;
+
+    margin-right: 10px;
+
+    padding: 10px 18px;
+
+    background: #f39c12;
+
+    color: white;
+}
+
+.edit-button:hover {
+    background: #e67e22;
+}
+
+
+/* =========================================
+   DELETE BUTTON
+========================================= */
+
+.delete-button {
+    margin-top: 20px;
+
+    padding: 10px 18px;
+
+    background: #e74c3c;
+
+    color: white;
+}
+
+.delete-button:hover {
+    background: #c0392b;
+}
+
+
+/* =========================================
+   EDIT MENU
+========================================= */
+
+.edit-menu {
+    background: white;
+
+    padding: 30px;
+
+    margin-bottom: 30px;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.edit-menu h2 {
+    margin-top: 0;
+
+    margin-bottom: 25px;
+}
+
+.edit-menu label {
+    display: block;
+
+    margin-top: 15px;
+
+    margin-bottom: 7px;
+
+    font-weight: bold;
+}
+
+.edit-menu input,
+.edit-menu select {
+    width: 100%;
+
+    padding: 12px;
+
+    margin-bottom: 10px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 7px;
+
+    font-size: 15px;
+
+    outline: none;
+}
+
+.edit-menu input:focus,
+.edit-menu select:focus {
+    border-color: #3498db;
+}
+
+
+/* =========================================
+   EDIT INGREDIENT
+========================================= */
+
+.edit-ingredient {
+    display: grid;
+
+    grid-template-columns:
+        2fr 1fr 1fr;
+
+    gap: 10px;
+
+    margin-bottom: 10px;
+}
+
+.edit-ingredient input,
+.edit-ingredient select {
+    width: 100%;
+
+    padding: 11px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 7px;
+}
+
+
+/* =========================================
+   EDIT BUTTONS
+========================================= */
+
+.edit-buttons {
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+.edit-buttons button:first-child {
+    background: #27ae60;
+
+    color: white;
+}
+
+.edit-buttons button:last-child {
+    background: #777;
+
+    color: white;
+}
+
+
+/* =========================================
+   FOOD PLANNER
+========================================= */
+
+.food-planner {
+    width: 90%;
+
+    max-width: 900px;
+
+    margin: 40px auto;
+
+    padding: 30px;
+
+    background: white;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.food-planner h2 {
+    margin-bottom: 25px;
+}
+
+
+/* =========================================
+   PLANNER FIELD
+========================================= */
+
+.planner-field {
+    margin-bottom: 20px;
+}
+
+.planner-field label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-weight: bold;
+}
+
+.planner-field input,
+.planner-field select {
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 8px;
+
+    font-size: 16px;
+
+    outline: none;
+}
+
+.planner-field input:focus,
+.planner-field select:focus {
+    border-color: #27ae60;
+}
+
+.planner-field small {
+    display: block;
+
+    margin-top: 6px;
+
+    color: #777;
+}
+
+
+/* =========================================
+   CALCULATE BUTTON
+========================================= */
+
+.calculate-button {
+    width: 100%;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #27ae60;
+
+    color: white;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.calculate-button:hover {
+    background: #219150;
+}
+
+.calculate-button:disabled {
+    background: #999;
+
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   FOOD RESULT
+========================================= */
+
+.food-result {
+    margin-top: 35px;
+
+    padding: 25px;
+
+    border-radius: 12px;
+
+    background: #f8f9fa;
+
+    border: 1px solid #ddd;
+}
+
+.food-result h2 {
+    margin-top: 0;
+}
+
+.food-result h3 {
+    margin-top: 25px;
+}
+
+
+/* =========================================
+   RESULT INFORMATION
+========================================= */
+
+.result-info {
+    margin-bottom: 25px;
+}
+
+.result-info p {
+    margin: 8px 0;
+}
+
+
+/* =========================================
+   RESULT TABLE
+========================================= */
+
+.food-result table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    margin-top: 15px;
+}
+
+.food-result th,
+.food-result td {
+    padding: 12px;
+
+    border: 1px solid #ddd;
+
+    text-align: left;
+}
+
+.food-result th {
+    background: #ecf0f1;
+
+    font-weight: bold;
+}
+
+.food-result tr:nth-child(even) {
+    background: #fff;
+}
+
+
+/* =========================================
+   FOOD PLAN HISTORY
+========================================= */
+
+.food-history {
+    width: 90%;
+
+    max-width: 1100px;
+
+    margin: 40px auto;
+
+    padding: 30px;
+
+    background: white;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.food-history h2 {
+    margin-top: 0;
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================================
+   HISTORY TABLE
+========================================= */
+
+.history-table-wrapper {
+    width: 100%;
+
+    overflow-x: auto;
+}
+
+.history-table {
+    width: 100%;
+
+    min-width: 750px;
+
+    border-collapse: collapse;
+}
+
+.history-table th,
+.history-table td {
+    padding: 12px;
+
+    border: 1px solid #ddd;
+
+    text-align: left;
+}
+
+.history-table th {
+    background: #2c3e50;
+
+    color: white;
+}
+
+.history-table tr:nth-child(even) {
+    background: #f8f9fa;
+}
+
+.history-table tr:hover {
+    background: #eef5f9;
+}
+
+.empty-history {
+    padding: 30px;
+
+    text-align: center;
+
+    background: #f8f9fa;
+
+    border-radius: 10px;
+
+    color: #666;
+}
+
+
+/* =========================================
+   DASHBOARD
+========================================= */
+
+.dashboard {
+    width: 90%;
+
+    max-width: 1100px;
+
+    margin: 40px auto;
+}
+
+.dashboard h2 {
+    margin-bottom: 5px;
+}
+
+.dashboard-subtitle {
+    color: #777;
+
+    margin-bottom: 25px;
+}
+
+.dashboard-cards {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 20px;
+}
+
+.dashboard-card {
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-card p {
+    margin: 0 0 8px 0;
+
+    color: #777;
+}
+
+.dashboard-card h3 {
+    margin: 0;
+
+    font-size: 30px;
+
+    color: #2c3e50;
+}
+
+.dashboard-icon {
+    width: 55px;
+
+    height: 55px;
+
+    border-radius: 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #f5f7fa;
+
+    font-size: 28px;
+}
+
+
+/* =========================================
+   MEAL SCHEDULE
+========================================= */
+
+.meal-schedule {
+    width: 90%;
+
+    max-width: 1200px;
+
+    margin: 40px auto;
+
+    padding: 30px;
+
+    background: white;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.meal-schedule h2 {
+    margin-top: 0;
+}
+
+.meal-schedule > p {
+    color: #777;
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================================
+   SCHEDULE FORM
+========================================= */
+
+.schedule-form {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 20px;
+
+    margin-top: 25px;
+
+    padding: 25px;
+
+    background: #f8f9fa;
+
+    border-radius: 12px;
+}
+
+.schedule-field label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-weight: bold;
+}
+
+.schedule-field input,
+.schedule-field select {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 11px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 7px;
+
+    font-size: 15px;
+
+    background: white;
+}
+
+.schedule-field input:focus,
+.schedule-field select:focus {
+    outline: none;
+
+    border-color: #3498db;
+}
+
+
+/* =========================================
+   ADD SCHEDULE
+========================================= */
+
+.schedule-add-button {
+    grid-column: 1 / -1;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #27ae60;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.schedule-add-button:hover {
+    background: #219150;
+}
+
+.schedule-add-button:disabled {
+    background: #999;
+
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   SCHEDULE HEADER
+========================================= */
+
+.schedule-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-top: 30px;
+
+    margin-bottom: 15px;
+}
+
+.schedule-header h3 {
+    margin: 0;
+}
+
+
+/* =========================================
+   SCHEDULE TABLE
+========================================= */
+
+.schedule-table-wrapper {
+    width: 100%;
+
+    overflow-x: auto;
+
+    margin-top: 15px;
+}
+
+.schedule-table {
+    width: 100%;
+
+    min-width: 1000px;
+
+    border-collapse: collapse;
+}
+
+.schedule-table th,
+.schedule-table td {
+    padding: 12px;
+
+    border: 1px solid #ddd;
+
+    text-align: left;
+
+    vertical-align: middle;
+}
+
+.schedule-table th {
+    background: #2c3e50;
+
+    color: white;
+}
+
+.schedule-table tr:nth-child(even) {
+    background: #f8f9fa;
+}
+
+.schedule-table tr:hover {
+    background: #eef5f9;
+}
+
+.schedule-table select {
+    padding: 7px 10px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 6px;
+
+    background: white;
+}
+
+
+/* =========================================
+   CALCULATE SCHEDULE FOOD
+========================================= */
+
+.calculate-schedule-button {
+    padding: 8px 12px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    background: #3498db;
+
+    color: white;
+
+    cursor: pointer;
+}
+
+.calculate-schedule-button:hover {
+    background: #2980b9;
+}
+
+.calculate-schedule-button:disabled {
+    background: #999;
+
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   EMPTY SCHEDULE
+========================================= */
+
+.empty-schedule {
+    margin-top: 20px;
+
+    padding: 30px;
+
+    text-align: center;
+
+    background: #f8f9fa;
+
+    border-radius: 10px;
+
+    color: #777;
+}
+
+
+/* =========================================
+   FOOD REQUIREMENT RESULT
+========================================= */
+
+.food-schedule-result {
+    margin-top: 35px;
+
+    padding: 25px;
+
+    border-radius: 12px;
+
+    background: #f8f9fa;
+
+    border: 1px solid #ddd;
+}
+
+.food-result-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 20px;
+}
+
+.food-result-header h2 {
+    margin: 0;
+}
+
+.food-result-header button {
+    background: #777;
+
+    color: white;
+}
+
+
+/* =========================================
+   FOOD PLAN INFORMATION
+========================================= */
+
+.food-plan-info {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 10px 25px;
+
+    margin: 20px 0;
+}
+
+.food-plan-info p {
+    margin: 5px 0;
+}
+
+
+/* =========================================
+   FOOD RESULT TABLE
+========================================= */
+
+.food-result-table-wrapper {
+    width: 100%;
+
+    overflow-x: auto;
+}
+
+.food-result-table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    margin-top: 15px;
+}
+
+.food-result-table th,
+.food-result-table td {
+    padding: 12px;
+
+    border: 1px solid #ddd;
+
+    text-align: left;
+}
+
+.food-result-table th {
+    background: #34495e;
+
+    color: white;
+}
+
+.food-result-table tr:nth-child(even) {
+    background: white;
+}
+
+
+/* =========================================
+   EDIT SCHEDULE
+========================================= */
+
+.edit-schedule-form {
+    margin-top: 25px;
+
+    padding: 20px;
+
+    background: #fff8e8;
+
+    border-radius: 12px;
+
+    border: 1px solid #f0d58a;
+}
+
+.edit-schedule-form h3 {
+    margin-top: 0;
+
+    color: #8a6500;
+}
+
+
+/* =========================================
+   EDIT BUTTONS
+========================================= */
+
+.edit-buttons {
+    display: flex;
+
+    gap: 10px;
+
+    align-items: end;
+}
+
+.update-button {
+    padding: 10px 16px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background: #27ae60;
+
+    color: white;
+
+    cursor: pointer;
+}
+
+.update-button:hover {
+    background: #219150;
+}
+
+.cancel-button {
+    padding: 10px 16px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background: #777;
+
+    color: white;
+
+    cursor: pointer;
+}
+
+.cancel-button:hover {
+    background: #666;
+}
+
+
+/* =========================================
+   TABLE EDIT BUTTON
+========================================= */
+
+.schedule-table .edit-button {
+    margin: 0;
+
+    padding: 8px 12px;
+
+    background: #f39c12;
+
+    color: white;
+}
+
+.schedule-table .edit-button:hover {
+    background: #e67e22;
+}
+
+
+/* =========================================
+   TABLE DELETE BUTTON
+========================================= */
+
+.schedule-table .delete-button {
+    margin: 0;
+
+    padding: 8px 12px;
+
+    background: #e74c3c;
+
+    color: white;
+}
+
+.schedule-table .delete-button:hover {
+    background: #c0392b;
+}
+
+
+/* =========================================
+   DASHBOARD RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .dashboard-cards {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+}
+
+
+/* =========================================
+   GENERAL TABLE RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .menu-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+    h1 {
+        font-size: 25px;
+
+        padding: 22px 15px;
+    }
+
+
+    .menu-manager,
+    .menu-list,
+    .food-planner,
+    .food-history,
+    .meal-schedule {
+        width: 92%;
+
+        padding: 20px;
+    }
+
+
+    .ingredient-row {
+        grid-template-columns: 1fr;
+    }
+
+
+    .edit-ingredient {
+        grid-template-columns: 1fr;
+    }
+
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+
+    .schedule-form {
+        grid-template-columns: 1fr;
+    }
+
+
+    .food-plan-info {
+        grid-template-columns: 1fr;
+    }
+
+
+    .edit-buttons {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+
+    .update-button,
+    .cancel-button {
+        width: 100%;
+    }
+
+
+    .schedule-header {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 10px;
+    }
+
+
+    .schedule-header button {
+        width: 100%;
+    }
+
+
+    .food-result-header {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 10px;
+    }
+
+
+    .food-result-header button {
+        width: 100%;
+    }
+
+
+    .edit-button,
+    .delete-button {
+        width: 100%;
+
+        margin-right: 0;
+
+        margin-top: 10px;
+    }
+
+
+    .schedule-table .edit-button,
+    .schedule-table .delete-button {
+        width: auto;
+
+        margin-top: 0;
+    }
+
+}
+/* =====================================
+   TODAY'S KITCHEN
+===================================== */
+
+.today-kitchen {
+    width: 90%;
+    max-width: 1200px;
+
+    margin: 40px auto;
+    padding: 30px;
+
+    background: white;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+
+.today-kitchen-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 25px;
+}
+
+
+.today-kitchen-header h2 {
+    margin: 0;
+}
+
+
+.today-kitchen-header p {
+    color: #777;
+}
+
+
+.today-meal-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+
+.today-meal-card {
+    padding: 22px;
+
+    border-radius: 12px;
+
+    background: #f8f9fa;
+
+    border: 1px solid #ddd;
+}
+
+
+.today-meal-top {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 15px;
+
+    font-weight: bold;
+}
+
+
+.meal-badge {
+    padding: 6px 10px;
+
+    border-radius: 20px;
+
+    background: #3498db;
+
+    color: white;
+
+    font-size: 13px;
+}
+
+
+.today-meal-card h3 {
+    margin: 10px 0;
+}
+
+
+.today-meal-card p {
+    color: #666;
+}
+
+
+.today-meal-card label {
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-weight: bold;
+}
+
+
+.today-meal-card select {
+    width: 100%;
+
+    padding: 10px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 7px;
+
+    background: white;
+}
+
+
+.today-empty {
+    text-align: center;
+
+    padding: 40px;
+
+    background: #f8f9fa;
+
+    border-radius: 10px;
+
+    color: #777;
+}
+
+
+@media (max-width: 900px) {
+
+    .today-meal-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .today-meal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .today-kitchen-header {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 10px;
+    }
+
+}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 14px;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+input,
+select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+table {
+    background: white;
+}
+
+th {
+    background: #f1f3f5;
+}
+
+td,
+th {
+    padding: 12px;
+}
+
+h1 {
+    margin-top: 0;
+}
+
+.sidebar {
+    width: 230px;
+    min-height: 100vh;
+    padding: 20px;
+    background: #1f2937;
+    color: white;
+}
+
+.sidebar h2 {
+    margin-bottom: 30px;
+}
+
+.sidebar button {
+    width: 100%;
+    margin-bottom: 12px;
+    text-align: left;
+    background: #374151;
+    color: white;
+}
+
+.sidebar button:hover {
+    background: #4b5563;
+}
+
+.main-content {
+    flex: 1;
+    padding: 30px;
+}
+
+.page-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns:
+        repeat(4, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+}
+
+.card h3 {
+    margin-top: 0;
+}
+
+.card h2 {
+    font-size: 32px;
+    margin-bottom: 0;
+}
+
+.form-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    border: 1px solid #e5e7eb;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.primary-button {
+    background: #2563eb;
+    color: white;
+}
+
+.danger-button {
+    background: #dc2626;
+    color: white;
+}
+
+.edit-button {
+    background: #f59e0b;
+    color: white;
+}
+
+.success-button {
+    background: #16a34a;
+    color: white;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+@media (max-width: 900px) {
+
+    .card-container {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .sidebar {
+        width: 190px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .card-container {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        width: 160px;
+        padding: 10px;
+    }
+
+    .main-content {
+        padding: 15px;
+    }
+}
