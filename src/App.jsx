@@ -5,36 +5,103 @@ import FoodCalculator from "./components/FoodCalculator";
 import Menus from "./components/Menus";
 import Inventory from "./components/Inventory";
 import MealSchedule from "./components/MealSchedule";
+import FoodPlanHistory from "./components/FoodPlanHistory";
+
 
 function App() {
 
     const [page, setPage] = useState("dashboard");
 
+
+    // =====================================================
+    // PAGE RENDER
+    // =====================================================
+
     const renderPage = () => {
 
+        // -----------------------------
+        // DASHBOARD
+        // -----------------------------
+
         if (page === "dashboard") {
+
             return (
                 <Dashboard
                     setPage={setPage}
                 />
             );
+
         }
+
+
+        // -----------------------------
+        // FOOD CALCULATOR
+        // -----------------------------
 
         if (page === "calculator") {
-            return <FoodCalculator />;
+
+            return (
+                <FoodCalculator />
+            );
+
         }
+
+
+        // -----------------------------
+        // MENUS
+        // -----------------------------
 
         if (page === "menus") {
-            return <Menus />;
+
+            return (
+                <Menus />
+            );
+
         }
+
+
+        // -----------------------------
+        // INVENTORY
+        // -----------------------------
 
         if (page === "inventory") {
-            return <Inventory />;
+
+            return (
+                <Inventory />
+            );
+
         }
 
+
+        // -----------------------------
+        // MEAL SCHEDULE
+        // -----------------------------
+
         if (page === "schedule") {
-            return <MealSchedule />;
+
+            return (
+                <MealSchedule />
+            );
+
         }
+
+
+        // -----------------------------
+        // FOOD PLAN HISTORY
+        // -----------------------------
+
+        if (page === "history") {
+
+            return (
+                <FoodPlanHistory />
+            );
+
+        }
+
+
+        // -----------------------------
+        // DEFAULT
+        // -----------------------------
 
         return (
             <Dashboard
@@ -43,37 +110,77 @@ function App() {
         );
     };
 
+
+    // =====================================================
+    // MAIN UI
+    // =====================================================
+
     return (
 
         <div
             style={{
                 display: "flex",
                 minHeight: "100vh",
-                fontFamily: "Arial, sans-serif"
+                fontFamily:
+                    "Arial, sans-serif",
+                backgroundColor:
+                    "#ffffff"
             }}
         >
 
-            {/* =================================
+
+            {/* =================================================
                 SIDEBAR
-            ================================= */}
+            ================================================= */}
 
             <aside
                 style={{
                     width: "220px",
+                    minWidth: "220px",
                     padding: "20px",
-                    borderRight: "1px solid #ddd",
-                    backgroundColor: "#f8f9fa"
+                    borderRight:
+                        "1px solid #ddd",
+                    backgroundColor:
+                        "#f8f9fa",
+                    boxSizing:
+                        "border-box"
                 }}
             >
 
-                <h2>
+
+                {/* -----------------------------
+                    LOGO / TITLE
+                ----------------------------- */}
+
+                <h2
+                    style={{
+                        marginTop: "0",
+                        marginBottom: "15px"
+                    }}
+                >
                     🍱 Smart Food
                 </h2>
 
-                <hr />
+
+                <hr
+                    style={{
+                        border: "none",
+                        borderTop:
+                            "1px solid #ddd",
+                        marginBottom:
+                            "20px"
+                    }}
+                />
+
+
+                {/* =================================================
+                    DASHBOARD BUTTON
+                ================================================= */}
 
                 <button
-                    style={buttonStyle}
+                    style={getButtonStyle(
+                        page === "dashboard"
+                    )}
                     onClick={() =>
                         setPage("dashboard")
                     }
@@ -81,8 +188,15 @@ function App() {
                     🏠 Dashboard
                 </button>
 
+
+                {/* =================================================
+                    FOOD CALCULATOR
+                ================================================= */}
+
                 <button
-                    style={buttonStyle}
+                    style={getButtonStyle(
+                        page === "calculator"
+                    )}
                     onClick={() =>
                         setPage("calculator")
                     }
@@ -90,8 +204,15 @@ function App() {
                     🧮 Food Calculator
                 </button>
 
+
+                {/* =================================================
+                    MENUS
+                ================================================= */}
+
                 <button
-                    style={buttonStyle}
+                    style={getButtonStyle(
+                        page === "menus"
+                    )}
                     onClick={() =>
                         setPage("menus")
                     }
@@ -99,8 +220,15 @@ function App() {
                     🍽️ Menus
                 </button>
 
+
+                {/* =================================================
+                    INVENTORY
+                ================================================= */}
+
                 <button
-                    style={buttonStyle}
+                    style={getButtonStyle(
+                        page === "inventory"
+                    )}
                     onClick={() =>
                         setPage("inventory")
                     }
@@ -108,8 +236,15 @@ function App() {
                     📦 Inventory
                 </button>
 
+
+                {/* =================================================
+                    MEAL SCHEDULE
+                ================================================= */}
+
                 <button
-                    style={buttonStyle}
+                    style={getButtonStyle(
+                        page === "schedule"
+                    )}
                     onClick={() =>
                         setPage("schedule")
                     }
@@ -117,17 +252,59 @@ function App() {
                     📅 Meal Schedule
                 </button>
 
+
+                {/* =================================================
+                    FOOD PLAN HISTORY
+                ================================================= */}
+
+                <button
+                    style={getButtonStyle(
+                        page === "history"
+                    )}
+                    onClick={() =>
+                        setPage("history")
+                    }
+                >
+                    📋 Food Plan History
+                </button>
+
+
+                {/* =================================================
+                    SIDEBAR FOOTER
+                ================================================= */}
+
+                <div
+                    style={{
+                        marginTop: "30px",
+                        paddingTop: "15px",
+                        borderTop:
+                            "1px solid #ddd",
+                        fontSize: "12px",
+                        color: "#777",
+                        textAlign: "center"
+                    }}
+                >
+                    Smart Food Planner
+                    <br />
+                    v1.0
+                </div>
+
             </aside>
 
-            {/* =================================
+
+            {/* =================================================
                 MAIN CONTENT
-            ================================= */}
+            ================================================= */}
 
             <main
                 style={{
-                    flex: 1,
+                    flex: "1",
                     padding: "30px",
-                    backgroundColor: "#ffffff"
+                    backgroundColor:
+                        "#ffffff",
+                    minWidth: "0",
+                    boxSizing:
+                        "border-box"
                 }}
             >
 
@@ -139,20 +316,47 @@ function App() {
     );
 }
 
-// =====================================
-// BUTTON STYLE
-// =====================================
 
-const buttonStyle = {
+// =====================================================
+// SIDEBAR BUTTON STYLE
+// =====================================================
+
+const getButtonStyle = (active) => ({
+
     width: "100%",
+
     padding: "12px",
+
     marginBottom: "12px",
+
     cursor: "pointer",
+
     textAlign: "left",
-    border: "1px solid #ddd",
+
+    border: active
+        ? "1px solid #007bff"
+        : "1px solid #ddd",
+
     borderRadius: "6px",
-    backgroundColor: "#ffffff",
-    fontSize: "15px"
-};
+
+    backgroundColor: active
+        ? "#e7f1ff"
+        : "#ffffff",
+
+    color: active
+        ? "#007bff"
+        : "#333333",
+
+    fontSize: "15px",
+
+    fontWeight: active
+        ? "bold"
+        : "normal",
+
+    transition:
+        "all 0.2s ease"
+
+});
+
 
 export default App;
